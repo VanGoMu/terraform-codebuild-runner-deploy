@@ -1,0 +1,22 @@
+# Crea el runner de CodeBuild. Corre en ubuntu-24.04: el runner aun no existe.
+name: platform
+
+on:
+  pull_request:
+    paths: [platform/github-runner/**, accounts/**]
+  push:
+    branches: [main]
+    paths: [platform/github-runner/**, accounts/**]
+  workflow_dispatch: # para relanzarlo a mano; tambien pide aprobacion
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  platform:
+    uses: ./.github/workflows/terraform.yml
+    with:
+      stack: platform/github-runner
+      env: dev
+      account: '__ACCOUNT_ID__'
